@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NETO</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&display=swap');
+
+  * { box-sizing: border-box; margin:0; padding:0; }
+
+  body {
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: url('https://i.ibb.co/nN0dSTgj/your-image.jpg') no-repeat center center fixed;
+    background-size: cover;
+    filter: brightness(1.3);
+    color: white;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.35);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .content { position: relative; z-index: 1; user-select: none; }
+
+  h1 {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: 8px;
+    color: #00bfff;
+    text-shadow:0 0 10px #00bfff,0 0 30px #0099ff,0 0 60px #0077ff;
+    margin-bottom: 20px;
+    animation: pulseText 3s ease-in-out infinite;
+  }
+
+  p { font-size:1.5rem; margin-bottom:40px; color:#cce6ff; text-shadow:0 0 10px #0044ff; }
+
+  a.button {
+    text-decoration:none;
+    padding:15px 40px;
+    background: linear-gradient(90deg, #007bff, #00c6ff);
+    color:white;
+    border-radius:30px;
+    font-weight:600;
+    font-size:1.2rem;
+    transition: all 0.3s ease;
+    box-shadow:0 0 20px rgba(0,174,255,0.5);
+    user-select:none;
+  }
+  a.button:hover {
+    background: linear-gradient(90deg, #00c6ff, #007bff);
+    box-shadow:0 0 30px rgba(0,174,255,0.9);
+    transform: scale(1.05);
+  }
+
+  @keyframes pulseText {
+    0%,100% { text-shadow:0 0 10px #00bfff,0 0 30px #0077ff,0 0 60px #0044ff; }
+    50% { text-shadow:0 0 20px #00ffff,0 0 50px #00c6ff,0 0 100px #0099ff; }
+  }
+
+  /* Vertical Buttons */
+  .sideButton {
+    position: fixed;
+    background-color: #007bff;
+    color: white;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight:700;
+    z-index:10;
+    box-shadow:0 0 15px rgba(0,0,0,0.6);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    user-select:none;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.15rem;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+
+  #aboutBtn { right:0; top:42%; transform:translateY(-50%); border-radius:12px 0 0 12px; }
+  #devsBtn { left:0; top:58%; transform:translateY(-50%); border-radius:0 12px 12px 0; }
+
+  .sideButton:hover {
+    background-color: #00c6ff;
+    box-shadow:0 0 20px #00c6ff,0 0 40px #00aaff,0 0 60px #0088cc;
+    transform: translateY(-50%) scale(1.1);
+  }
+  .sideButton:active { transform: translateY(-50%) scale(0.95); }
+
+  @keyframes glowPulse {
+    0%,100{ box-shadow:0 0 10px #007bff,0 0 20px #0099ff,0 0 30px #00bfff; }
+    50%{ box-shadow:0 0 20px #00c6ff,0 0 40px #00aaff,0 0 60px #0088cc; }
+  }
+
+  /* Popup Overlay */
+  #popupOverlay {
+    position:fixed; top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.6);
+    z-index:9;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.4s ease;
+  }
+  #popupOverlay.show { opacity:1; pointer-events:auto; }
+
+  /* Popup Window */
+  .popup {
+    position: fixed;
+    top: 50%; left:50%;
+    transform: translate(-50%,-60%) scale(0.7);
+    width:90%; max-width:600px;
+    background: rgba(15,15,25,0.95);
+    border-radius:20px;
+    padding:30px 40px;
+    z-index:10;
+    color:white;
+    text-align:left;
+    opacity:0;
+    pointer-events:none;
+    transition: opacity 0.5s cubic-bezier(0.4,0,0.2,1), transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    display:flex;
+    flex-direction:column;
+  }
+  .popup.show { opacity:1; pointer-events:auto; animation:popupBounceIn 0.6s ease forwards; }
+
+  @keyframes popupBounceIn {
+    0% { transform:translate(-50%,-60%) scale(0.7); opacity:0; }
+    60% { transform:translate(-50%,-52%) scale(1.05); opacity:1; }
+    80% { transform:translate(-50%,-50%) scale(0.95); }
+    100% { transform:translate(-50%,-50%) scale(1); }
+  }
+
+  .popup h2 { margin-top:0; color:#00bfff; font-weight:800; font-size:2rem; margin-bottom:15px; }
+  
+  .popup .contentText {
+    max-height: 350px;
+    overflow-y: auto;
+    padding-right:10px;
+  }
+
+  /* Scrollbar styling */
+  .popup .contentText::-webkit-scrollbar { width:8px; }
+  .popup .contentText::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); border-radius:8px; }
+  .popup .contentText::-webkit-scrollbar-thumb { background: #00bfff; border-radius:8px; }
+  .popup .contentText::-webkit-scrollbar-thumb:hover { background: #00ffff; }
+
+  .popup p { margin:10px 0; color:#cce6ff; font-size:1.1rem; line-height:1.5; }
+
+  #devsPopup p { margin:15px 0; font-weight:600; }
+  #devsPopup span.rank { font-weight:400; color:#99ccff; font-style:italic; display:block; margin-left:12px; font-size:1rem; }
+
+  .closeBtn { position:absolute; top:12px; right:18px; font-size:1.5rem; font-weight:900; cursor:pointer; color:#00bfff; transition:color 0.3s ease; }
+  .closeBtn:hover{ color:#00ffff; }
+
+  /* Blue-black glowing page border */
+  .page-glow {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:30;
+    box-shadow: 0 0 50px 10px #00bfff inset,
+                0 0 80px 15px #004080 inset,
+                0 0 120px 20px #000066 inset;
+    animation: glowPulseBorder 3s ease-in-out infinite alternate;
+  }
+  @keyframes glowPulseBorder {
+    0% { box-shadow:0 0 40px 8px #00bfff inset,0 0 70px 12px #004080 inset,0 0 100px 18px #000033 inset; }
+    50% { box-shadow:0 0 60px 12px #00e6ff inset,0 0 90px 18px #0055aa inset,0 0 130px 22px #000044 inset; }
+    100% { box-shadow:0 0 40px 8px #00bfff inset,0 0 70px 12px #004080 inset,0 0 100px 18px #000033 inset; }
+  }
+
+</style>
+</head>
+<body>
+<div class="content" aria-label="Main content">
+  <h1>NETO</h1>
+  <p>JOIN OUR DISCORD SERVER</p>
+  <a href="https://discord.com/invite/kyj8bEhxQD" class="button" target="_blank" rel="noopener noreferrer">Join Now</a>
+</div>
+
+<div id="aboutBtn" class="sideButton" role="button" tabindex="0">ABOUT</div>
+<div id="devsBtn" class="sideButton" role="button" tabindex="0">DEVS</div>
+
+<div id="popupOverlay"></div>
+
+<div id="aboutPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-describedby="aboutDesc">
+  <div class="closeBtn" role="button" tabindex="0">&times;</div>
+  <h2 id="aboutTitle">ABOUT NETO:</h2>
+  <div class="contentText">
+    <p>Recognised among players as the most powerful faction.</p>
+    <p>Leads, or exerts influence over, most other factions.</p>
+    <p>Sets the standard for dominance, territory control, or alliances.</p>
+    <p><strong>Philosophy & Purpose:</strong></p>
+    <p>Neto aims to establish supremacy: they don’t just survive, they dominate.</p>
+    <p>They may act as a coordinator or “leader of leaders” among factions: other smaller factions either align with them or are overshadowed.</p>
+    <p>Perhaps they strive for order (through strength) or total control—either via alliances or direct conquest.</p>
+    <p><strong>Structure & Leadership:</strong></p>
+    <p>High‑level leadership: there’s likely a “boss” or council at the top commanding major decisions.</p>
+    <p>Mid‑level officers handling operations: territory, recruitment, diplomacy/war.</p>
+    <p>Members: strong, elite players who represent Neto's muscle & influence.</p>
+    <p><strong>Playstyle & Strategy:</strong></p>
+    <p>Aggressive: taking territory, enforcing control.</p>
+    <p>Diplomatic: maybe forming alliances with other factions under Neto’s banner.</p>
+    <p>Leadership‑driven: decisions likely strategic rather than random.</p>
+    <p>Reputation‑based: being in Neto means you’re among the “elite”.</p>
+    <p><strong>Visual & Social Identity:</strong></p>
+    <p>Might have distinctive colours, uniform tags, or emblems to show they lead.</p>
+    <p>Members earn respect (and possibly fear) from other factions.</p>
+    <p>Probably has a strong presence in the server across multiple areas.</p>
+    <p><strong>Role for a New Member:</strong></p>
+    <p>If you join Neto, you’re joining the best. Expect high demands: loyalty, participation, possibly assisting with war/territory.</p>
+    <p>If you’re not in Neto, you may either resist them, fear them, or ally under them.</p>
+  </div>
+</div>
+
+<div id="devsPopup" class="popup" role="dialog" aria-modal="true" aria-labelledby="devsTitle" aria-describedby="devsDesc">
+  <div class="closeBtn" role="button" tabindex="0">&times;</div>
+  <h2 id="devsTitle">DEVS</h2>
+  <div class="contentText">
+    <p>stromschienen_syndikat <span class="rank">Creator Of Website</span></p>
+    <p>_.a1_ <span class="rank">GENERAL OF NETO</span></p>
+    <p>ebat4741 aka firing squa <span class="rank">GENERAL OF NETO</span></p>
+  </div>
+</div>
+
+<div class="page-glow"></div>
+
+<script>
+  const aboutBtn = document.getElementById('aboutBtn');
+  const devsBtn = document.getElementById('devsBtn');
+  const overlay = document.getElementById('popupOverlay');
+  const aboutPopup = document.getElementById('aboutPopup');
+  const devsPopup = document.getElementById('devsPopup');
+
+  function openPopup(popup) {
+    overlay.classList.add('show');
+    popup.classList.add('show');
+  }
+
+  function closePopup() {
+    overlay.classList.remove('show');
+    aboutPopup.classList.remove('show');
+    devsPopup.classList.remove('show');
+  }
+
+  aboutBtn.addEventListener('click', () => openPopup(aboutPopup));
+  devsBtn.addEventListener('click', () => openPopup(devsPopup));
+  overlay.addEventListener('click', closePopup);
+
+  document.querySelectorAll('.closeBtn').forEach(btn => btn.addEventListener('click', closePopup));
+</script>
+</body>
+</html>
