@@ -3,24 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jolly Sato/Neto Status</title>
+    <title>JOLLY SATO/NETO | Elite Faction</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Orbitron', 'Segoe UI', sans-serif;
         }
 
         body {
-            background-image: url('https://i.postimg.cc/DfCZMnGJ/image.png');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            min-height: 100vh;
+            background: #0a0a1a;
             color: #fff;
+            min-height: 100vh;
             overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Blue Glow Background */
+        .glow-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(0, 60, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 150, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 100, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 60% 20%, rgba(0, 80, 255, 0.08) 0%, transparent 50%);
+            animation: pulseBG 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseBG {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Particle Background */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
         }
 
         /* Top Navigation Bar */
@@ -28,49 +55,127 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: rgba(0, 0, 0, 0.85);
-            padding: 15px 30px;
-            border-bottom: 2px solid #3498db;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            background: rgba(5, 10, 30, 0.9);
+            padding: 18px 40px;
+            border-bottom: 3px solid #00a2ff;
+            box-shadow: 
+                0 0 30px rgba(0, 100, 255, 0.7),
+                inset 0 0 20px rgba(0, 100, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 1s ease-out;
+        }
+
+        .top-bar::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(0, 162, 255, 0.1), 
+                transparent);
+            z-index: -1;
+            animation: shine 3s infinite linear;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
         }
 
         .status-title {
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(90deg, #3498db, #2ecc71);
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #00a2ff, #00ffea, #00a2ff);
+            background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            text-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+            text-shadow: 
+                0 0 20px rgba(0, 162, 255, 0.7),
+                0 0 40px rgba(0, 162, 255, 0.5),
+                0 0 60px rgba(0, 162, 255, 0.3);
+            animation: 
+                textGlow 3s ease-in-out infinite alternate,
+                gradientShift 4s linear infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 20px rgba(0, 162, 255, 0.7); }
+            100% { text-shadow: 0 0 40px rgba(0, 162, 255, 1), 0 0 80px rgba(0, 162, 255, 0.7); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
         }
 
         .nav-buttons {
             display: flex;
-            gap: 15px;
+            gap: 25px;
         }
 
         .nav-btn {
-            background-color: rgba(30, 30, 70, 0.8);
+            background: linear-gradient(135deg, rgba(0, 50, 150, 0.8), rgba(0, 100, 200, 0.9));
             border: none;
             color: #fff;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 1rem;
-            font-weight: 600;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 700;
             cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 0 25px rgba(0, 100, 255, 0.6),
+                inset 0 0 15px rgba(255, 255, 255, 0.1);
+            animation: buttonFloat 3s ease-in-out infinite;
+        }
+
+        .nav-btn:nth-child(1) { animation-delay: 0s; }
+        .nav-btn:nth-child(2) { animation-delay: 0.5s; }
+
+        @keyframes buttonFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
         }
 
         .nav-btn:hover {
-            box-shadow: 0 0 20px rgba(52, 152, 219, 0.9);
-            transform: translateY(-2px);
+            box-shadow: 
+                0 0 40px rgba(0, 100, 255, 0.9),
+                inset 0 0 25px rgba(255, 255, 255, 0.2);
+            transform: scale(1.05) translateY(-5px);
         }
 
         .nav-btn:active {
-            transform: translateY(1px);
+            transform: scale(0.98);
         }
 
         /* Main Content */
@@ -79,58 +184,106 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            min-height: calc(100vh - 80px);
-            padding: 30px;
+            min-height: calc(100vh - 100px);
+            padding: 40px;
+            position: relative;
         }
 
         /* Discord Button */
+        .discord-container {
+            position: relative;
+            margin: 40px 0;
+            animation: floatUp 1.5s ease-out 0.5s both;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
         .discord-btn {
-            background-color: rgba(200, 0, 0, 0.85);
+            background: linear-gradient(135deg, #8b0000, #ff0000, #8b0000);
+            background-size: 200% auto;
             color: white;
             border: none;
-            padding: 25px 50px;
-            font-size: 2.2rem;
-            font-weight: 800;
-            border-radius: 15px;
+            padding: 35px 70px;
+            font-size: 2.8rem;
+            font-weight: 900;
+            border-radius: 20px;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 20px;
-            box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+            transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            letter-spacing: 1px;
+            letter-spacing: 3px;
             text-transform: uppercase;
+            box-shadow: 
+                0 0 50px rgba(255, 0, 0, 0.7),
+                inset 0 0 30px rgba(255, 100, 100, 0.3);
+            animation: 
+                pulseRed 2s ease-in-out infinite alternate,
+                gradientShiftRed 3s linear infinite;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        @keyframes pulseRed {
+            0% { 
+                box-shadow: 
+                    0 0 50px rgba(255, 0, 0, 0.7),
+                    inset 0 0 30px rgba(255, 100, 100, 0.3);
+            }
+            100% { 
+                box-shadow: 
+                    0 0 80px rgba(255, 0, 0, 0.9),
+                    0 0 120px rgba(255, 0, 0, 0.5),
+                    inset 0 0 40px rgba(255, 100, 100, 0.5);
+            }
+        }
+
+        @keyframes gradientShiftRed {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .discord-btn::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff0000, #ff5555, #ff0000, #ff5555, #ff0000);
+            background-size: 400% 400%;
+            border-radius: 22px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
 
         .discord-btn:hover {
-            box-shadow: 0 0 40px rgba(255, 0, 0, 0.9);
-            transform: scale(1.05);
-            background-color: rgba(220, 0, 0, 0.9);
+            transform: scale(1.08) rotateX(5deg);
+            animation-play-state: paused;
         }
 
         .discord-btn:active {
-            transform: scale(0.98);
-        }
-
-        .discord-btn:after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .discord-btn:hover:after {
-            opacity: 1;
+            transform: scale(0.95);
         }
 
         .discord-icon {
-            margin-right: 15px;
-            font-size: 2.5rem;
+            margin-right: 25px;
+            font-size: 3.5rem;
+            animation: spin 20s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
         /* Info Panels */
@@ -140,85 +293,170 @@
             left: 50%;
             transform: translateX(-50%);
             width: 90%;
-            max-width: 800px;
-            background-color: rgba(0, 0, 0, 0.9);
-            border-radius: 10px;
-            padding: 30px;
-            z-index: 100;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-            border: 2px solid #3498db;
-            transition: top 0.8s ease-out;
+            max-width: 900px;
+            background: rgba(5, 15, 40, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            z-index: 1000;
+            box-shadow: 
+                0 0 60px rgba(0, 100, 255, 0.8),
+                inset 0 0 30px rgba(0, 100, 255, 0.2);
+            backdrop-filter: blur(20px);
+            border: 3px solid #00a2ff;
+            transition: top 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: panelGlow 4s infinite alternate;
+        }
+
+        @keyframes panelGlow {
+            0% { box-shadow: 0 0 60px rgba(0, 100, 255, 0.8); }
+            100% { box-shadow: 0 0 90px rgba(0, 100, 255, 1), 0 0 120px rgba(0, 100, 255, 0.5); }
         }
 
         .panel-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 15px;
+            margin-bottom: 35px;
+            border-bottom: 3px solid #00a2ff;
+            padding-bottom: 20px;
         }
 
         .panel-title {
-            font-size: 2rem;
-            color: #3498db;
-            text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+            font-size: 2.5rem;
+            background: linear-gradient(90deg, #00a2ff, #00ffea);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(0, 162, 255, 0.7);
+            letter-spacing: 2px;
         }
 
         .close-btn {
-            background: none;
-            border: none;
+            background: rgba(255, 0, 0, 0.2);
+            border: 2px solid #ff5555;
             color: #fff;
-            font-size: 1.8rem;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 2.5rem;
             cursor: pointer;
-            transition: transform 0.3s ease;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
         }
 
         .close-btn:hover {
-            transform: scale(1.2);
-            color: #ff5555;
+            background: rgba(255, 0, 0, 0.4);
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8);
         }
 
         .panel-content {
-            font-size: 1.2rem;
-            line-height: 1.6;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+
+        .panel-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .panel-content::-webkit-scrollbar-track {
+            background: rgba(0, 50, 100, 0.3);
+            border-radius: 5px;
+        }
+
+        .panel-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #00a2ff, #00ffea);
+            border-radius: 5px;
         }
 
         .about-content p {
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: rgba(0, 50, 100, 0.2);
+            border-radius: 10px;
+            border-left: 5px solid #00a2ff;
+            animation: fadeInUp 0.8s ease-out both;
         }
 
-        .dev-item {
-            background-color: rgba(30, 30, 70, 0.5);
-            margin: 15px 0;
-            padding: 15px;
-            border-radius: 8px;
-            border-left: 5px solid #3498db;
-            transform: translateY(-20px);
-            opacity: 0;
-            animation: slideIn 0.5s forwards;
-        }
+        .about-content p:nth-child(1) { animation-delay: 0.1s; }
+        .about-content p:nth-child(2) { animation-delay: 0.3s; }
+        .about-content p:nth-child(3) { animation-delay: 0.5s; }
+        .about-content p:nth-child(4) { animation-delay: 0.7s; }
 
-        .dev-item:nth-child(1) { animation-delay: 0.2s; }
-        .dev-item:nth-child(2) { animation-delay: 0.4s; }
-        .dev-item:nth-child(3) { animation-delay: 0.6s; }
-
-        @keyframes slideIn {
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
             to {
-                transform: translateY(0);
                 opacity: 1;
+                transform: translateY(0);
             }
         }
 
-        .dev-title {
-            color: #2ecc71;
-            font-weight: 700;
-            margin-bottom: 5px;
-            font-size: 1.4rem;
+        .dev-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
         }
 
-        .dev-description {
-            color: #ddd;
+        .dev-card {
+            background: linear-gradient(135deg, rgba(0, 50, 150, 0.3), rgba(0, 100, 200, 0.4));
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid #00a2ff;
+            box-shadow: 0 0 30px rgba(0, 100, 255, 0.5);
+            transition: all 0.4s ease;
+            opacity: 0;
+            transform: translateY(50px) scale(0.8);
+            animation: cardAppear 0.6s ease-out forwards;
+        }
+
+        .dev-card:nth-child(1) { animation-delay: 0.2s; }
+        .dev-card:nth-child(2) { animation-delay: 0.4s; }
+        .dev-card:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .dev-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 0 50px rgba(0, 100, 255, 0.8);
+        }
+
+        .dev-icon {
+            font-size: 4rem;
+            color: #00ffea;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0, 255, 234, 0.7);
+        }
+
+        .dev-name {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #00a2ff;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .dev-role {
+            font-size: 1.2rem;
+            color: #00ffea;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 255, 234, 0.5);
         }
 
         /* Overlay */
@@ -228,101 +466,138 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.7);
-            z-index: 99;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 999;
             display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         /* Footer */
         .footer {
             text-align: center;
-            padding: 20px;
-            background-color: rgba(0, 0, 0, 0.7);
-            margin-top: 30px;
-            border-top: 1px solid #3498db;
-            font-size: 1rem;
+            padding: 30px;
+            background: rgba(5, 10, 30, 0.7);
+            margin-top: 60px;
+            border-top: 2px solid #00a2ff;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            box-shadow: 0 0 40px rgba(0, 100, 255, 0.3);
+            animation: fadeIn 2s ease-out;
+        }
+
+        .footer-glow {
+            color: #00ffea;
+            text-shadow: 0 0 15px rgba(0, 255, 234, 0.7);
+            animation: textPulse 2s infinite alternate;
+        }
+
+        @keyframes textPulse {
+            0% { text-shadow: 0 0 15px rgba(0, 255, 234, 0.7); }
+            100% { text-shadow: 0 0 25px rgba(0, 255, 234, 1), 0 0 40px rgba(0, 255, 234, 0.5); }
         }
 
         /* Responsive Design */
+        @media (max-width: 1100px) {
+            .status-title { font-size: 1.8rem; }
+            .discord-btn { font-size: 2.2rem; padding: 30px 50px; }
+            .dev-grid { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 768px) {
-            .top-bar {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .status-title {
-                font-size: 1.5rem;
-            }
-            
-            .discord-btn {
-                font-size: 1.8rem;
-                padding: 20px 40px;
-            }
-            
-            .info-panel {
-                width: 95%;
-                padding: 20px;
-            }
-            
-            .panel-title {
-                font-size: 1.5rem;
-            }
+            .top-bar { flex-direction: column; gap: 20px; padding: 15px; }
+            .status-title { font-size: 1.5rem; text-align: center; }
+            .nav-buttons { flex-wrap: wrap; justify-content: center; }
+            .nav-btn { padding: 12px 20px; font-size: 1.1rem; }
+            .discord-btn { font-size: 1.8rem; padding: 25px 40px; }
+            .panel-content { font-size: 1.2rem; }
+            .panel-title { font-size: 2rem; }
+            .dev-name { font-size: 1.6rem; }
+        }
+
+        @media (max-width: 480px) {
+            .discord-btn { font-size: 1.5rem; padding: 20px 30px; }
+            .discord-icon { font-size: 2.5rem; margin-right: 15px; }
+            .info-panel { padding: 20px; width: 95%; }
         }
     </style>
 </head>
 <body>
+    <!-- Animated Blue Glow Background -->
+    <div class="glow-bg"></div>
+    
+    <!-- Particle Background -->
+    <div id="particles-js"></div>
+
     <!-- Top Navigation Bar -->
     <div class="top-bar">
-        <div class="status-title">Status: JOLLY SATO/NETO</div>
+        <div class="status-title">STATUS: JOLLY SATO/NETO</div>
         <div class="nav-buttons">
-            <button class="nav-btn" id="about-btn">About Neto</button>
-            <button class="nav-btn" id="devs-btn">Devs</button>
+            <button class="nav-btn" id="about-btn">
+                <i class="fas fa-crosshairs"></i> ABOUT NETO
+            </button>
+            <button class="nav-btn" id="devs-btn">
+                <i class="fas fa-code"></i> DEVELOPMENT TEAM
+            </button>
         </div>
     </div>
 
     <!-- Main Content -->
     <div class="main-content">
-        <button class="discord-btn" id="discord-btn">
-            <i class="fab fa-discord discord-icon"></i>Join Discord Server
-        </button>
+        <div class="discord-container">
+            <button class="discord-btn" id="discord-btn">
+                <i class="fab fa-discord discord-icon"></i>JOIN DISCORD SERVER
+            </button>
+        </div>
         
         <div class="footer">
-            <p>JOLLY SATO/NETO - Elite Faction | All Rights Reserved</p>
+            <p class="footer-glow">JOLLY SATO/NETO - ELITE FACTION | ALL RIGHTS RESERVED © 2024</p>
+            <p style="margin-top: 10px; color: #00a2ff;">"Victory Through Unity"</p>
         </div>
     </div>
 
     <!-- About Neto Panel -->
     <div class="info-panel" id="about-panel">
         <div class="panel-header">
-            <h2 class="panel-title">About Neto Army</h2>
+            <h2 class="panel-title">ABOUT NETO ARMY</h2>
             <button class="close-btn" id="close-about">×</button>
         </div>
         <div class="panel-content about-content">
-            <p>The Neto Army is an elite faction known for its tactical superiority and disciplined soldiers. Operating under the code name "JOLLY SATO," this faction has established itself as a formidable force in strategic engagements.</p>
-            <p>Founded on principles of honor, loyalty, and precision, the Neto Army specializes in coordinated operations that leverage both technological advantage and field expertise. Each member undergoes rigorous training to ensure peak performance in high-stakes scenarios.</p>
-            <p>With a hierarchical command structure led by experienced generals, the Neto Army executes missions with exceptional efficiency. Their reputation for completing objectives with minimal resources and maximum impact has made them both respected and feared across all theaters of operation.</p>
-            <p>The faction's motto, "Victory Through Unity," reflects their collaborative approach to warfare, where every soldier's contribution is valued and strategic coordination is paramount to success.</p>
+            <p>The Neto Army is an elite tactical faction operating under the codename "JOLLY SATO." We specialize in precision operations and strategic dominance across all theaters of engagement.</p>
+            <p>Our forces are composed of highly trained operatives who undergo rigorous training in advanced combat techniques, cyber warfare, and strategic intelligence gathering.</p>
+            <p>With a command structure built on efficiency and adaptability, the Neto Army executes missions with unparalleled success rates. Our technological superiority combined with field expertise makes us a formidable force.</p>
+            <p>Every member swears allegiance to our core principles: Honor, Precision, Unity, and Victory. We operate in shadows but our impact is felt across the battlefield.</p>
         </div>
     </div>
 
     <!-- Devs Panel -->
     <div class="info-panel" id="devs-panel">
         <div class="panel-header">
-            <h2 class="panel-title">Development Team</h2>
+            <h2 class="panel-title">DEVELOPMENT TEAM</h2>
             <button class="close-btn" id="close-devs">×</button>
         </div>
         <div class="panel-content">
-            <div class="dev-item">
-                <div class="dev-title">Stromschienen Syndikat</div>
-                <div class="dev-description">Lead developer of the JOLLY SATO/NETO website and systems architect. Responsible for frontend and backend implementation with focus on security and performance.</div>
-            </div>
-            <div class="dev-item">
-                <div class="dev-title">A1</div>
-                <div class="dev-description">General of Neto Army. Oversees strategic planning and tactical operations. Provides operational requirements and ensures technical implementations meet field specifications.</div>
-            </div>
-            <div class="dev-item">
-                <div class="dev-title">Firing Squa</div>
-                <div class="dev-description">General of Neto Army. Specializes in combat systems integration and field testing. Manages training protocols and ensures all technical systems are battle-ready.</div>
+            <div class="dev-grid">
+                <div class="dev-card">
+                    <div class="dev-icon"><i class="fas fa-user-secret"></i></div>
+                    <div class="dev-name">Stromschienen Syndikat</div>
+                    <div class="dev-role">Website Developer</div>
+                </div>
+                <div class="dev-card">
+                    <div class="dev-icon"><i class="fas fa-star"></i></div>
+                    <div class="dev-name">A1</div>
+                    <div class="dev-role">General of Neto</div>
+                </div>
+                <div class="dev-card">
+                    <div class="dev-icon"><i class="fas fa-star"></i></div>
+                    <div class="dev-name">Firing Squa</div>
+                    <div class="dev-role">General of Neto</div>
+                </div>
             </div>
         </div>
     </div>
@@ -330,7 +605,45 @@
     <!-- Overlay -->
     <div class="overlay" id="overlay"></div>
 
+    <!-- Particle.js Library -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
     <script>
+        // Initialize Particle Background
+        particlesJS("particles-js", {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: ["#00a2ff", "#00ffea", "#0066ff"] },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#00a2ff",
+                    opacity: 0.2,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            },
+            retina_detect: true
+        });
+
         // DOM Elements
         const discordBtn = document.getElementById('discord-btn');
         const aboutBtn = document.getElementById('about-btn');
@@ -343,6 +656,13 @@
 
         // Open Discord link
         discordBtn.addEventListener('click', function() {
+            // Add click effect
+            discordBtn.style.animation = 'none';
+            setTimeout(() => {
+                discordBtn.style.animation = 'pulseRed 2s ease-in-out infinite alternate, gradientShiftRed 3s linear infinite';
+            }, 100);
+            
+            // Open in new tab
             window.open('https://discord.gg/z3uJHAHv5g', '_blank');
         });
 
@@ -350,24 +670,28 @@
         aboutBtn.addEventListener('click', function() {
             aboutPanel.style.top = '50px';
             overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden';
         });
 
         // Show Devs Panel
         devsBtn.addEventListener('click', function() {
             devsPanel.style.top = '50px';
             overlay.style.display = 'block';
+            document.body.style.overflow = 'hidden';
         });
 
         // Close About Panel
         closeAbout.addEventListener('click', function() {
             aboutPanel.style.top = '-100%';
             overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
         });
 
         // Close Devs Panel
         closeDevs.addEventListener('click', function() {
             devsPanel.style.top = '-100%';
             overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
         });
 
         // Close panels when clicking on overlay
@@ -375,26 +699,88 @@
             aboutPanel.style.top = '-100%';
             devsPanel.style.top = '-100%';
             overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
         });
 
-        // Add glow effects to buttons periodically
-        function enhanceGlow() {
-            const discordBtn = document.querySelector('.discord-btn');
-            const navBtns = document.querySelectorAll('.nav-btn');
+        // Close panels with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                aboutPanel.style.top = '-100%';
+                devsPanel.style.top = '-100%';
+                overlay.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Enhanced glow effects for all interactive elements
+        function enhanceGlowEffects() {
+            const elements = document.querySelectorAll('.nav-btn, .discord-btn, .dev-card, .footer-glow');
             
-            // Discord button pulsing effect
-            discordBtn.style.boxShadow = `0 0 ${25 + Math.sin(Date.now()/500)*10}px rgba(255, 0, 0, 0.7)`;
-            
-            // Nav buttons pulsing effect
-            navBtns.forEach(btn => {
-                btn.style.boxShadow = `0 0 ${10 + Math.sin(Date.now()/700)*5}px rgba(52, 152, 219, 0.7)`;
+            elements.forEach(element => {
+                // Add random sparkle effects
+                if (Math.random() > 0.95) {
+                    const sparkle = document.createElement('div');
+                    sparkle.style.position = 'absolute';
+                    sparkle.style.width = '10px';
+                    sparkle.style.height = '10px';
+                    sparkle.style.background = 'radial-gradient(circle, #00ffea, transparent)';
+                    sparkle.style.borderRadius = '50%';
+                    sparkle.style.pointerEvents = 'none';
+                    
+                    if (element.classList.contains('nav-btn')) {
+                        sparkle.style.left = Math.random() * 100 + '%';
+                        sparkle.style.top = Math.random() * 100 + '%';
+                        element.appendChild(sparkle);
+                        
+                        setTimeout(() => {
+                            if (element.contains(sparkle)) {
+                                element.removeChild(sparkle);
+                            }
+                        }, 500);
+                    }
+                }
             });
             
-            requestAnimationFrame(enhanceGlow);
+            // Pulsing effects for specific elements
+            const glowIntensity = 0.5 + 0.5 * Math.sin(Date.now() / 1000);
+            
+            // Update discord button glow
+            discordBtn.style.boxShadow = `
+                0 0 ${50 + glowIntensity * 30}px rgba(255, 0, 0, 0.7),
+                0 0 ${80 + glowIntensity * 40}px rgba(255, 0, 0, 0.5),
+                inset 0 0 ${30 + glowIntensity * 10}px rgba(255, 100, 100, 0.3)
+            `;
+            
+            // Update nav buttons glow
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach((btn, index) => {
+                const delay = index * 0.5;
+                const btnGlow = 0.5 + 0.5 * Math.sin(Date.now() / 1000 + delay);
+                btn.style.boxShadow = `
+                    0 0 ${25 + btnGlow * 15}px rgba(0, 100, 255, 0.6),
+                    inset 0 0 ${15 + btnGlow * 5}px rgba(255, 255, 255, 0.1)
+                `;
+            });
+            
+            requestAnimationFrame(enhanceGlowEffects);
         }
         
-        // Start the glow animation
-        enhanceGlow();
+        // Start the enhanced glow animation
+        enhanceGlowEffects();
+
+        // Add sound effects (optional - commented out by default)
+        // Uncomment if you want sound effects
+        /*
+        function playClickSound() {
+            const audio = new Audio('https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3');
+            audio.volume = 0.3;
+            audio.play();
+        }
+        
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', playClickSound);
+        });
+        */
     </script>
 </body>
 </html>
