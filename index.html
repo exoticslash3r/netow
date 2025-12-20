@@ -1,1 +1,202 @@
-site in work
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NETO Status</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-image: url("https://i.postimg.cc/DfCZMnGJ/image.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+}
+
+/* Overlay */
+.overlay {
+  min-height: 100vh;
+  background: rgba(0,0,0,0.6);
+}
+
+/* Top Bar */
+.top-bar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(0,0,0,0.85);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 2px solid red;
+  z-index: 1000;
+}
+
+.title {
+  font-size: 1.3rem;
+  text-shadow: 0 0 10px red;
+}
+
+/* Bar Buttons */
+.bar-buttons button {
+  margin-left: 10px;
+  padding: 8px 16px;
+  background: transparent;
+  border: 2px solid #00aaff;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 10px #00aaff;
+  transition: 0.3s;
+}
+
+.bar-buttons button:hover {
+  background: #00aaff;
+  box-shadow: 0 0 20px #00aaff;
+}
+
+/* Center Content */
+.center {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Discord Button */
+.discord-btn {
+  padding: 18px 40px;
+  font-size: 1.2rem;
+  background: black;
+  color: white;
+  border: 2px solid darkred;
+  cursor: pointer;
+  box-shadow: 0 0 20px darkred;
+  animation: pulse 2s infinite;
+}
+
+.discord-btn:hover {
+  background: darkred;
+  box-shadow: 0 0 40px red;
+}
+
+/* Panels */
+.panel {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-40px);
+  width: 90%;
+  max-width: 600px;
+  background: rgba(0,0,0,0.9);
+  border: 2px solid #00aaff;
+  box-shadow: 0 0 20px #00aaff;
+  padding: 20px;
+  display: none;
+  opacity: 0;
+}
+
+.panel h2 {
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #00aaff;
+}
+
+.panel p {
+  line-height: 1.6;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 15px darkred; }
+  50% { box-shadow: 0 0 35px red; }
+  100% { box-shadow: 0 0 15px darkred; }
+}
+</style>
+</head>
+
+<body>
+<div class="overlay">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="title">Status: JOLLY SATO / NETO</div>
+    <div class="bar-buttons">
+      <button onclick="togglePanel('about')">About NETO</button>
+      <button onclick="togglePanel('devs')">Devs</button>
+    </div>
+  </div>
+
+  <!-- CENTER -->
+  <div class="center">
+    <button class="discord-btn" onclick="window.location.href='https://discord.gg/z3uJHAHv5g'">
+      JOIN DISCORD SERVER
+    </button>
+  </div>
+
+  <!-- ABOUT PANEL -->
+  <div id="about" class="panel">
+    <h2>NETO Army</h2>
+    <p>
+      NETO is an organized army faction operating with discipline,
+      loyalty, and strategic force. Members function as a unified
+      structure, prepared for coordinated operations and dominance
+      across their territory.
+    </p>
+  </div>
+
+  <!-- DEVS PANEL -->
+  <div id="devs" class="panel">
+    <h2>Development & Command</h2>
+    <p>
+      <strong>Stromschienen Syndikat</strong> – Developer of the website<br><br>
+      <strong>A1</strong> – General of NETO<br>
+      <strong>Firing Squa</strong> – General of NETO
+    </p>
+  </div>
+
+</div>
+
+<script>
+function togglePanel(id) {
+  const panels = document.querySelectorAll('.panel');
+  panels.forEach(p => {
+    if (p.id !== id) {
+      p.style.display = "none";
+      p.style.opacity = 0;
+    }
+  });
+
+  const panel = document.getElementById(id);
+  if (panel.style.display === "block") {
+    panel.style.display = "none";
+    panel.style.opacity = 0;
+  } else {
+    panel.style.display = "block";
+    panel.style.animation = "slideDown 0.6s ease forwards";
+  }
+}
+</script>
+
+</body>
+</html>
