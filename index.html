@@ -1,202 +1,400 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>NETO Status</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jolly Sato/Neto Status</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, Helvetica, sans-serif;
-}
+        body {
+            background-image: url('https://i.postimg.cc/DfCZMnGJ/image.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
 
-body {
-  min-height: 100vh;
-  background-image: url("https://i.postimg.cc/DfCZMnGJ/image.png");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  color: white;
-}
+        /* Top Navigation Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(0, 0, 0, 0.85);
+            padding: 15px 30px;
+            border-bottom: 2px solid #3498db;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
 
-/* Overlay */
-.overlay {
-  min-height: 100vh;
-  background: rgba(0,0,0,0.6);
-}
+        .status-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        }
 
-/* Top Bar */
-.top-bar {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  height: 70px;
-  background: rgba(0,0,0,0.85);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  border-bottom: 2px solid red;
-  z-index: 1000;
-}
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
 
-.title {
-  font-size: 1.3rem;
-  text-shadow: 0 0 10px red;
-}
+        .nav-btn {
+            background-color: rgba(30, 30, 70, 0.8);
+            border: none;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
 
-/* Bar Buttons */
-.bar-buttons button {
-  margin-left: 10px;
-  padding: 8px 16px;
-  background: transparent;
-  border: 2px solid #00aaff;
-  color: white;
-  cursor: pointer;
-  box-shadow: 0 0 10px #00aaff;
-  transition: 0.3s;
-}
+        .nav-btn:hover {
+            box-shadow: 0 0 20px rgba(52, 152, 219, 0.9);
+            transform: translateY(-2px);
+        }
 
-.bar-buttons button:hover {
-  background: #00aaff;
-  box-shadow: 0 0 20px #00aaff;
-}
+        .nav-btn:active {
+            transform: translateY(1px);
+        }
 
-/* Center Content */
-.center {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 80px);
+            padding: 30px;
+        }
 
-/* Discord Button */
-.discord-btn {
-  padding: 18px 40px;
-  font-size: 1.2rem;
-  background: black;
-  color: white;
-  border: 2px solid darkred;
-  cursor: pointer;
-  box-shadow: 0 0 20px darkred;
-  animation: pulse 2s infinite;
-}
+        /* Discord Button */
+        .discord-btn {
+            background-color: rgba(200, 0, 0, 0.85);
+            color: white;
+            border: none;
+            padding: 25px 50px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 0 25px rgba(255, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
 
-.discord-btn:hover {
-  background: darkred;
-  box-shadow: 0 0 40px red;
-}
+        .discord-btn:hover {
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.9);
+            transform: scale(1.05);
+            background-color: rgba(220, 0, 0, 0.9);
+        }
 
-/* Panels */
-.panel {
-  position: fixed;
-  top: 80px;
-  left: 50%;
-  transform: translateX(-50%) translateY(-40px);
-  width: 90%;
-  max-width: 600px;
-  background: rgba(0,0,0,0.9);
-  border: 2px solid #00aaff;
-  box-shadow: 0 0 20px #00aaff;
-  padding: 20px;
-  display: none;
-  opacity: 0;
-}
+        .discord-btn:active {
+            transform: scale(0.98);
+        }
 
-.panel h2 {
-  margin-bottom: 10px;
-  text-shadow: 0 0 10px #00aaff;
-}
+        .discord-btn:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
 
-.panel p {
-  line-height: 1.6;
-}
+        .discord-btn:hover:after {
+            opacity: 1;
+        }
 
-/* Animations */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-}
+        .discord-icon {
+            margin-right: 15px;
+            font-size: 2.5rem;
+        }
 
-@keyframes pulse {
-  0% { box-shadow: 0 0 15px darkred; }
-  50% { box-shadow: 0 0 35px red; }
-  100% { box-shadow: 0 0 15px darkred; }
-}
-</style>
+        /* Info Panels */
+        .info-panel {
+            position: fixed;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 800px;
+            background-color: rgba(0, 0, 0, 0.9);
+            border-radius: 10px;
+            padding: 30px;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 2px solid #3498db;
+            transition: top 0.8s ease-out;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 15px;
+        }
+
+        .panel-title {
+            font-size: 2rem;
+            color: #3498db;
+            text-shadow: 0 0 10px rgba(52, 152, 219, 0.7);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: scale(1.2);
+            color: #ff5555;
+        }
+
+        .panel-content {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+        }
+
+        .dev-item {
+            background-color: rgba(30, 30, 70, 0.5);
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+            transform: translateY(-20px);
+            opacity: 0;
+            animation: slideIn 0.5s forwards;
+        }
+
+        .dev-item:nth-child(1) { animation-delay: 0.2s; }
+        .dev-item:nth-child(2) { animation-delay: 0.4s; }
+        .dev-item:nth-child(3) { animation-delay: 0.6s; }
+
+        @keyframes slideIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .dev-title {
+            color: #2ecc71;
+            font-weight: 700;
+            margin-bottom: 5px;
+            font-size: 1.4rem;
+        }
+
+        .dev-description {
+            color: #ddd;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 99;
+            display: none;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            margin-top: 30px;
+            border-top: 1px solid #3498db;
+            font-size: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .top-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .status-title {
+                font-size: 1.5rem;
+            }
+            
+            .discord-btn {
+                font-size: 1.8rem;
+                padding: 20px 40px;
+            }
+            
+            .info-panel {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .panel-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
 </head>
-
 <body>
-<div class="overlay">
-
-  <!-- TOP BAR -->
-  <div class="top-bar">
-    <div class="title">Status: JOLLY SATO / NETO</div>
-    <div class="bar-buttons">
-      <button onclick="togglePanel('about')">About NETO</button>
-      <button onclick="togglePanel('devs')">Devs</button>
+    <!-- Top Navigation Bar -->
+    <div class="top-bar">
+        <div class="status-title">Status: JOLLY SATO/NETO</div>
+        <div class="nav-buttons">
+            <button class="nav-btn" id="about-btn">About Neto</button>
+            <button class="nav-btn" id="devs-btn">Devs</button>
+        </div>
     </div>
-  </div>
 
-  <!-- CENTER -->
-  <div class="center">
-    <button class="discord-btn" onclick="window.location.href='https://discord.gg/z3uJHAHv5g'">
-      JOIN DISCORD SERVER
-    </button>
-  </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <button class="discord-btn" id="discord-btn">
+            <i class="fab fa-discord discord-icon"></i>Join Discord Server
+        </button>
+        
+        <div class="footer">
+            <p>JOLLY SATO/NETO - Elite Faction | All Rights Reserved</p>
+        </div>
+    </div>
 
-  <!-- ABOUT PANEL -->
-  <div id="about" class="panel">
-    <h2>NETO Army</h2>
-    <p>
-      NETO is an organized army faction operating with discipline,
-      loyalty, and strategic force. Members function as a unified
-      structure, prepared for coordinated operations and dominance
-      across their territory.
-    </p>
-  </div>
+    <!-- About Neto Panel -->
+    <div class="info-panel" id="about-panel">
+        <div class="panel-header">
+            <h2 class="panel-title">About Neto Army</h2>
+            <button class="close-btn" id="close-about">×</button>
+        </div>
+        <div class="panel-content about-content">
+            <p>The Neto Army is an elite faction known for its tactical superiority and disciplined soldiers. Operating under the code name "JOLLY SATO," this faction has established itself as a formidable force in strategic engagements.</p>
+            <p>Founded on principles of honor, loyalty, and precision, the Neto Army specializes in coordinated operations that leverage both technological advantage and field expertise. Each member undergoes rigorous training to ensure peak performance in high-stakes scenarios.</p>
+            <p>With a hierarchical command structure led by experienced generals, the Neto Army executes missions with exceptional efficiency. Their reputation for completing objectives with minimal resources and maximum impact has made them both respected and feared across all theaters of operation.</p>
+            <p>The faction's motto, "Victory Through Unity," reflects their collaborative approach to warfare, where every soldier's contribution is valued and strategic coordination is paramount to success.</p>
+        </div>
+    </div>
 
-  <!-- DEVS PANEL -->
-  <div id="devs" class="panel">
-    <h2>Development & Command</h2>
-    <p>
-      <strong>Stromschienen Syndikat</strong> – Developer of the website<br><br>
-      <strong>A1</strong> – General of NETO<br>
-      <strong>Firing Squa</strong> – General of NETO
-    </p>
-  </div>
+    <!-- Devs Panel -->
+    <div class="info-panel" id="devs-panel">
+        <div class="panel-header">
+            <h2 class="panel-title">Development Team</h2>
+            <button class="close-btn" id="close-devs">×</button>
+        </div>
+        <div class="panel-content">
+            <div class="dev-item">
+                <div class="dev-title">Stromschienen Syndikat</div>
+                <div class="dev-description">Lead developer of the JOLLY SATO/NETO website and systems architect. Responsible for frontend and backend implementation with focus on security and performance.</div>
+            </div>
+            <div class="dev-item">
+                <div class="dev-title">A1</div>
+                <div class="dev-description">General of Neto Army. Oversees strategic planning and tactical operations. Provides operational requirements and ensures technical implementations meet field specifications.</div>
+            </div>
+            <div class="dev-item">
+                <div class="dev-title">Firing Squa</div>
+                <div class="dev-description">General of Neto Army. Specializes in combat systems integration and field testing. Manages training protocols and ensures all technical systems are battle-ready.</div>
+            </div>
+        </div>
+    </div>
 
-</div>
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
 
-<script>
-function togglePanel(id) {
-  const panels = document.querySelectorAll('.panel');
-  panels.forEach(p => {
-    if (p.id !== id) {
-      p.style.display = "none";
-      p.style.opacity = 0;
-    }
-  });
+    <script>
+        // DOM Elements
+        const discordBtn = document.getElementById('discord-btn');
+        const aboutBtn = document.getElementById('about-btn');
+        const devsBtn = document.getElementById('devs-btn');
+        const aboutPanel = document.getElementById('about-panel');
+        const devsPanel = document.getElementById('devs-panel');
+        const closeAbout = document.getElementById('close-about');
+        const closeDevs = document.getElementById('close-devs');
+        const overlay = document.getElementById('overlay');
 
-  const panel = document.getElementById(id);
-  if (panel.style.display === "block") {
-    panel.style.display = "none";
-    panel.style.opacity = 0;
-  } else {
-    panel.style.display = "block";
-    panel.style.animation = "slideDown 0.6s ease forwards";
-  }
-}
-</script>
+        // Open Discord link
+        discordBtn.addEventListener('click', function() {
+            window.open('https://discord.gg/z3uJHAHv5g', '_blank');
+        });
 
+        // Show About Panel
+        aboutBtn.addEventListener('click', function() {
+            aboutPanel.style.top = '50px';
+            overlay.style.display = 'block';
+        });
+
+        // Show Devs Panel
+        devsBtn.addEventListener('click', function() {
+            devsPanel.style.top = '50px';
+            overlay.style.display = 'block';
+        });
+
+        // Close About Panel
+        closeAbout.addEventListener('click', function() {
+            aboutPanel.style.top = '-100%';
+            overlay.style.display = 'none';
+        });
+
+        // Close Devs Panel
+        closeDevs.addEventListener('click', function() {
+            devsPanel.style.top = '-100%';
+            overlay.style.display = 'none';
+        });
+
+        // Close panels when clicking on overlay
+        overlay.addEventListener('click', function() {
+            aboutPanel.style.top = '-100%';
+            devsPanel.style.top = '-100%';
+            overlay.style.display = 'none';
+        });
+
+        // Add glow effects to buttons periodically
+        function enhanceGlow() {
+            const discordBtn = document.querySelector('.discord-btn');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            
+            // Discord button pulsing effect
+            discordBtn.style.boxShadow = `0 0 ${25 + Math.sin(Date.now()/500)*10}px rgba(255, 0, 0, 0.7)`;
+            
+            // Nav buttons pulsing effect
+            navBtns.forEach(btn => {
+                btn.style.boxShadow = `0 0 ${10 + Math.sin(Date.now()/700)*5}px rgba(52, 152, 219, 0.7)`;
+            });
+            
+            requestAnimationFrame(enhanceGlow);
+        }
+        
+        // Start the glow animation
+        enhanceGlow();
+    </script>
 </body>
 </html>
